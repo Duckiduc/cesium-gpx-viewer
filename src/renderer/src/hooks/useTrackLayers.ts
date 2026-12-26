@@ -3,7 +3,6 @@ import {
   Cartographic,
   ClockRange,
   Color,
-  ConstantProperty,
   GpxDataSource,
   JulianDate,
   Math as CesiumMath,
@@ -29,9 +28,8 @@ export interface TrackLayers {
 
 interface TrackLayer {
   dataSource: GpxDataSource
-  // Last style applied to the polylines, to avoid rebuilding unchanged geometry
-  color: string
-  zIndex: number
+  // Last color applied to the polylines, to avoid rebuilding unchanged geometry
+  color: string | null
 }
 
 const trackMaterial = (color: string): PolylineOutlineMaterialProperty =>
@@ -122,22 +120,18 @@ export function useTrackLayers(
       }
     }
 
-    tracks.forEach((track, index) => {
+    tracks.forEach((track) => {
       const layer = layers.get(track.id)
 
       if (layer) {
         layer.dataSource.show = track.visible
-        // First track in the list is drawn on top
-        const zIndex = tracks.length - index
-        if (layer.color === track.color && layer.zIndex === zIndex) return
+        if (layer.color === track.color) return
 
         for (const entity of layer.dataSource.entities.values) {
           if (!entity.polyline) continue
           entity.polyline.material = trackMaterial(track.color)
-          entity.polyline.zIndex = new ConstantProperty(zIndex)
         }
         layer.color = track.color
-        layer.zIndex = zIndex
         return
       }
 
@@ -153,7 +147,7 @@ export function useTrackLayers(
           // The viewer was replaced or the track removed while loading
           if (viewer.isDestroyed() || !loading.has(track.id)) return
           await viewer.dataSources.add(loaded)
-          layers.set(track.id, { dataSource: loaded, color: track.color, zIndex: 0 })
+          layers.set(track.id, { dataSource: loaded, color: null })
           setLoadCount((count) => count + 1)
           viewer.flyTo(loaded)
           showTrackTime(viewer, track)
@@ -163,6 +157,16 @@ export function useTrackLayers(
         })
         .finally(() => loading.delete(track.id))
     })
+
+    // The first track in the list is drawn on top, so it comes last in the collection.
+    // Polyline zIndex does not work here, Cesium only compares it within one data source.
+    const drawOrder = tracks
+      .map((track) => layers.get(track.id)?.dataSource)
+      .filter((dataSource) => dataSource !== undefined)
+      .reverse()
+    if (drawOrder.some((dataSource, index) => viewer.dataSources.get(index) !== dataSource)) {
+      drawOrder.forEach((dataSource) => viewer.dataSources.raiseToTop(dataSource))
+    }
 
     for (const trackId of loading) {
       if (!wanted.has(trackId)) loading.delete(trackId)

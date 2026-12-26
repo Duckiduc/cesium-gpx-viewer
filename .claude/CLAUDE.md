@@ -12,14 +12,17 @@ npm start            # run the built app from out/
 npm run typecheck    # tsc for main/preload and renderer
 npm run lint         # eslint with --fix
 npm test             # vitest, unit tests for src/renderer/src/utils
+npm run test:e2e     # build, then Playwright tests of the real app with mocked services
 npm run format       # prettier --write
 ```
 
-Before calling a change done, run what CI runs:
-`npx prettier --check . && npx eslint . && npm test && npm run build`.
+Before calling a change done, run:
+`npx prettier --check . && npx eslint . && npm test && npm run test:e2e`.
+CI runs the end-to-end tests only on Dependabot pull requests, on macOS, and then merges minor and
+patch npm updates by itself. A gap in `e2e/` is therefore a gap in what guards `main`.
 
-Unit tests only cover the pure utilities. Anything touching the viewer or the UI must also be
-checked in the running app; see [docs/verification.md](docs/verification.md).
+Unit tests cover the pure utilities, `e2e/` covers the UI and the globe. Extend `e2e/` when changing
+either. For what the tests cannot see, check the running app; see [docs/verification.md](docs/verification.md).
 
 ## Layout
 
@@ -33,6 +36,7 @@ src/renderer/src/
   utils/             Pure functions (GPX parsing, formatting, weather) and their tests
   types/             Shared types
   styles/base.css    Design tokens and shared primitives (.panel, .button, .stat ...)
+e2e/                 Playwright tests, with fixtures, mocked services and sample tracks
 ```
 
 How the pieces fit together is described in [docs/architecture.md](docs/architecture.md). Read it

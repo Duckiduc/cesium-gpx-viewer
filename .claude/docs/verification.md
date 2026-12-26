@@ -1,7 +1,21 @@
 # Verifying changes in the running app
 
-Type checks and unit tests do not exercise Cesium or the UI. Changes to hooks, components or the
-build configuration need a run of the real app.
+`npm run test:e2e` builds the app and drives it with Playwright. It covers the sidebar, the globe and
+the weather panel, so start there. Use the manual steps below for real ion or weather responses and
+for judging how something looks.
+
+## End-to-end tests
+
+- `e2e/network.ts` replaces Cesium ion and the weather API. Ion serves flat gray terrain, so track
+  lines are drawn without a token. Any other request fails the test.
+- `e2e/fixtures.ts` starts the app on an empty profile. Any console error fails the test unless it
+  is listed in `expectedErrors`.
+- The globe is checked by looking for the track color in screenshots. The weather request reveals
+  the clock time and the marker position.
+- Set `E2E_EXECUTABLE` to the path of a packaged app to test that instead of `out/`.
+- A token in `.env` is compiled into the build and hides the welcome screen, which fails the tests
+  that expect it. Build with `RENDERER_VITE_CESIUM_ACCESS_TOKEN=` set to an empty value in that case.
+- `npx playwright test -g "part of a title"` runs one test without rebuilding.
 
 ## Launching
 

@@ -1,5 +1,7 @@
 out
 dist
+playwright-report
+test-results
 pnpm-lock.yaml
 LICENSE.md
 tsconfig.json

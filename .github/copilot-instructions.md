@@ -65,7 +65,6 @@ npm run dev
 ```
 
 - Starts Vite development server and Electron app.
-- **NOTE**: Electron UI cannot run in CI/sandbox environments due to security restrictions.
 - In development, opens at http://localhost:5173/ for renderer process.
 - NEVER CANCEL. Set timeout to 30+ minutes for initial startup.
 
@@ -133,7 +132,7 @@ npm run build:mac
 
 ### ALWAYS Validate Changes
 
-Unit tests only cover the utilities (`npm test`), so ALWAYS validate changes manually as well:
+Unit tests cover the utilities (`npm test`) and Playwright tests cover the app (`npm run test:e2e`). Run both, then validate visual changes manually as well:
 
 1. **Build Validation**:
 
@@ -152,7 +151,6 @@ Unit tests only cover the utilities (`npm test`), so ALWAYS validate changes man
 
    - Verify the development server starts without compilation errors.
    - Check console for any runtime errors.
-   - **NOTE**: Electron app UI cannot be tested in CI environments.
 
 3. **Platform Build Validation**:
    ```bash

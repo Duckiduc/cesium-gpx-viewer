@@ -5,10 +5,12 @@ directories:
 files:
   - '!**/.vscode/*'
   - '!src/*'
+  - '!{e2e,playwright-report,test-results}/**'
+  - '!playwright.config.ts'
   - '!electron.vite.config.{js,ts,mjs,cjs}'
   - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
   - '!{.env,.env.*,.npmrc,pnpm-lock.yaml}'
-  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json,tsconfig.e2e.json}'
 asarUnpack:
   - resources/**
 afterSign: build/notarize.js

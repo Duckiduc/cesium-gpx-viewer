@@ -5,11 +5,11 @@ const reactHooks = require('eslint-plugin-react-hooks')
 const prettierRecommended = require('eslint-plugin-prettier/recommended')
 
 module.exports = tseslint.config(
-  { ignores: ['node_modules/**', 'dist/**', 'out/**'] },
+  { ignores: ['node_modules/**', 'dist/**', 'out/**', 'playwright-report/**', 'test-results/**'] },
   js.configs.recommended,
   tseslint.configs.recommended,
   {
-    files: ['src/**/*.{ts,tsx}'],
+    files: ['src/**/*.{ts,tsx}', 'e2e/**/*.ts'],
     languageOptions: {
       globals: { ...globals.browser, ...globals.node }
     },

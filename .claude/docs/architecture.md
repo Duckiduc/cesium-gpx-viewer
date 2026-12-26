@@ -38,9 +38,11 @@ Keeps one `GpxDataSource` per track in a `Map` held in a ref. On every change of
 effect:
 
 1. removes data sources whose track is gone,
-2. applies visibility, color and z-index to loaded ones, skipping unchanged styles so ground
-   polyline geometry is not rebuilt needlessly,
-3. starts loading tracks that have no data source yet.
+2. applies visibility and color to loaded ones, skipping unchanged colors so ground polyline
+   geometry is not rebuilt needlessly,
+3. starts loading tracks that have no data source yet,
+4. orders the data sources so the first track is drawn on top. Polyline `zIndex` cannot do this,
+   Cesium only compares it within one data source.
 
 Loading is asynchronous. When a load finishes, the hook stores the layer and bumps a counter so
 the sync effect runs again and styles it. A load is dropped if the viewer was destroyed or the

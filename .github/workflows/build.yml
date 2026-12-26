@@ -22,3 +22,60 @@ jobs:
       - run: npx eslint .
       - run: npm test
       - run: npm run build
+
+  # Tests the packaged app, so that Electron, electron-builder and Cesium updates are exercised
+  # together. Only on Dependabot pull requests, run `npm run test:e2e` locally for other changes.
+  e2e:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: macos-latest
+    timeout-minutes: 25
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build
+      - run: npx electron-builder --mac dir --arm64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+      - run: npx playwright test
+        env:
+          E2E_EXECUTABLE: dist/mac-arm64/cesium-gpx-viewer.app/Contents/MacOS/cesium-gpx-viewer
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+            !test-results/**/profile/**
+          retention-days: 7
+
+  # Merges minor and patch npm updates. `needs` makes it wait for both jobs and skips it when one
+  # fails. Major and GitHub Actions updates are left for review.
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    needs: [build, e2e]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@v3
+      - name: Merge
+        if: >-
+          steps.metadata.outputs.package-ecosystem == 'npm_and_yarn' &&
+          contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'),
+          steps.metadata.outputs.update-type)
+        # Only merge the commit that was tested
+        run: gh pr merge "$PR_URL" --rebase --match-head-commit "$HEAD_SHA"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
