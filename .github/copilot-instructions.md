@@ -43,7 +43,7 @@ npm run lint
 npm run format
 ```
 
-- `npm run lint`: Takes ~2 seconds. ESLint with TypeScript and React rules, auto-fixes issues.
+- `npm run lint`: Takes ~2 seconds. Oxlint with TypeScript and React rules, auto-fixes issues.
 - `npm run format`: Takes ~1 second. Prettier formatting for all files.
 - **CRITICAL**: CI will fail if these don't pass. ALWAYS run both before committing.
 
@@ -212,7 +212,7 @@ The GitHub Actions CI requires:
 ### Debugging Build Issues
 
 1. Check TypeScript compilation: `npm run typecheck`
-2. Verify ESLint rules: `npm run lint`
+2. Verify Oxlint rules: `npm run lint`
 3. Ensure formatting: `npm run format`
 4. Clean build: Remove `out/` and `dist/` directories, then rebuild
 
@@ -245,7 +245,7 @@ npm install                    # ~30 seconds, install all dependencies
 
 # Development workflow
 npm run typecheck             # ~4 seconds, TypeScript compilation check
-npm run lint                  # ~2 seconds, ESLint with auto-fix
+npm run lint                  # ~2 seconds, Oxlint with auto-fix
 npm run format                # ~1 second, Prettier formatting
 npm run build                 # ~15 seconds, development build
 
@@ -286,7 +286,7 @@ npm run dev                   # Start development server (30+ min timeout)
 - `package.json`: Dependencies and npm scripts
 - `electron.vite.config.ts`: Vite and Electron build configuration
 - `electron-builder.yml`: Platform build and packaging settings
-- `eslint.config.js`: ESLint configuration with TypeScript rules
+- `.oxlintrc.json`: Oxlint configuration with TypeScript rules
 - `.prettierrc.yaml`: Prettier formatting rules
 - `tsconfig.*.json`: TypeScript compiler configurations
 

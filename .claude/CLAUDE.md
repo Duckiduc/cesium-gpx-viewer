@@ -10,14 +10,14 @@ npm run dev          # dev server + Electron window with HMR
 npm run build        # typecheck, then build to out/
 npm start            # run the built app from out/
 npm run typecheck    # tsc for main/preload and renderer
-npm run lint         # eslint with --fix
+npm run lint         # oxlint with --fix
 npm test             # vitest, unit tests for src/renderer/src/utils
 npm run test:e2e     # build, then Playwright tests of the real app with mocked services
 npm run format       # prettier --write
 ```
 
 Before calling a change done, run:
-`npx prettier --check . && npx eslint . && npm test && npm run test:e2e`.
+`npx prettier --check . && npx oxlint && npm test && npm run test:e2e`.
 CI runs the end-to-end tests only on Dependabot pull requests, on macOS, and then merges minor and
 patch npm updates by itself. A gap in `e2e/` is therefore a gap in what guards `main`.
 
@@ -46,10 +46,10 @@ before changing anything in `hooks/`.
 
 - Prettier: single quotes, no semicolons, 100 columns, no trailing commas.
 - Every function has an explicit return type, including inline arrow handlers
-  (`(event): void => ...`). ESLint enforces this.
+  (`(event): void => ...`). Oxlint enforces this.
 - Named exports for components. BEM class names (`track-list__item--selected`). Colors, radii and
   fonts come from the CSS variables in `styles/base.css`, not hard-coded values.
-- `eslint-plugin-react-hooks` v7 runs the React Compiler rules. Do not mutate values returned from
+- Oxlint runs the React Compiler rules (`.oxlintrc.json`). Do not mutate values returned from
   hooks or read refs during render. Use `useEffectEvent` for callbacks called from effects.
 - Internal values are metric (meters, m/s, °C, km/h). Convert only at display time through
   `utils/format.ts` using the user's preferences.
@@ -75,8 +75,6 @@ before changing anything in `hooks/`.
 
 ## Dependency constraints
 
-- `typescript` stays on 6.x. `typescript-eslint` refuses to load with TypeScript 7 and `npm ci`
-  fails on the peer conflict. Re-check when `typescript-eslint` widens its peer range.
 - `electron-vite` is on a 6.0 beta because stable 5 only supports Vite up to 7. Move to the stable
   6.0 release when it ships.
 - `@types/node` is ahead of the Node version bundled with Electron. Check the Electron release

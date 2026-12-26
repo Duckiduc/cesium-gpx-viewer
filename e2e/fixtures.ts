@@ -31,7 +31,7 @@ interface Fixtures {
 
 export const test = base.extend<Fixtures>({
   // Playwright requires the first argument to be a destructuring pattern
-  // eslint-disable-next-line no-empty-pattern
+  // oxlint-disable-next-line no-empty-pattern
   expectedErrors: async ({}, use) => {
     await use([])
   },
