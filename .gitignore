@@ -6,7 +6,6 @@ playwright-report
 test-results
 *.log*
 *.tsbuildinfo
-.eslintcache
 .DS_Store
 
 # Local environment files can hold API tokens

@@ -1,0 +1,61 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript"],
+  "categories": { "correctness": "error" },
+  "env": { "builtin": true, "browser": true, "node": true },
+  "ignorePatterns": ["dist/**", "out/**", "playwright-report/**", "test-results/**"],
+  "rules": {
+    "no-array-constructor": "error",
+    "no-case-declarations": "error",
+    "no-empty": "error",
+    "no-empty-function": ["error", { "allow": ["arrowFunctions"] }],
+    "no-fallthrough": "error",
+    "no-prototype-builtins": "error",
+    "no-regex-spaces": "error",
+    "no-useless-assignment": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "preserve-caught-error": "error",
+    "typescript/ban-ts-comment": ["error", { "ts-ignore": "allow-with-description" }],
+    "typescript/explicit-function-return-type": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-namespace": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-function-type": "error"
+  },
+  "overrides": [
+    {
+      // Hooks and React Compiler rules. Not for e2e, where Playwright's `use` looks like a hook.
+      "files": ["src/renderer/**/*.{ts,tsx}"],
+      "plugins": ["typescript", "react"],
+      "rules": {
+        "react/error-boundaries": "error",
+        "react/exhaustive-deps": "warn",
+        "react/globals": "error",
+        "react/immutability": "error",
+        "react/incompatible-library": "warn",
+        "react/preserve-manual-memoization": "error",
+        "react/purity": "error",
+        "react/refs": "error",
+        "react/rules-of-hooks": "error",
+        "react/set-state-in-effect": "error",
+        "react/set-state-in-render": "error",
+        "react/static-components": "error",
+        "react/unsupported-syntax": "warn",
+        "react/use-memo": "error"
+      }
+    },
+    {
+      "files": ["**/*.js"],
+      "rules": {
+        "no-undef": "error",
+        "typescript/explicit-function-return-type": "off",
+        "typescript/no-require-imports": "off"
+      }
+    }
+  ]
+}

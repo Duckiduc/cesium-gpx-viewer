@@ -56,7 +56,7 @@ To skip the token prompt during development, set `RENDERER_VITE_CESIUM_ACCESS_TO
 
 ```bash
 npm run typecheck   # TypeScript
-npm run lint        # ESLint
+npm run lint        # Oxlint
 npm test            # unit tests (Vitest)
 npm run test:e2e    # end-to-end tests of the built app (Playwright)
 npm run format      # Prettier

@@ -7,7 +7,7 @@
       "Bash(npm run build)",
       "Bash(npm test:*)",
       "Bash(npx prettier:*)",
-      "Bash(npx eslint:*)",
+      "Bash(npx oxlint:*)",
       "Bash(npx vitest:*)",
       "Bash(npm outdated)",
       "Bash(npm audit)"

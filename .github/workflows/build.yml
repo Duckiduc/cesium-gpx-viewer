@@ -19,7 +19,7 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npx prettier --check .
-      - run: npx eslint .
+      - run: npx oxlint
       - run: npm test
       - run: npm run build
 
