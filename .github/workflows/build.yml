@@ -45,7 +45,7 @@ jobs:
       - run: npx playwright test
         env:
           E2E_EXECUTABLE: dist/mac-arm64/cesium-gpx-viewer.app/Contents/MacOS/cesium-gpx-viewer
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
